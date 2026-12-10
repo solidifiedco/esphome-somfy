@@ -1,0 +1,14 @@
+README.md
+  h_2d0a122ef2e536 25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ef6dc260502529295b7e7e4fd33fece65e1fb7b1",
+  "prompts": {},
+  "humans": {
+    "h_2d0a122ef2e536": {
+      "author": "Alex Leeds <alexleeds@hotmail.com>"
+    }
+  }
+}
