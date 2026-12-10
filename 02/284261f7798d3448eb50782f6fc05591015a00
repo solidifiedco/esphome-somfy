@@ -1,0 +1,45 @@
+components/somfy/nvs_rolling_code_storage.h
+  s_e03e73c45d1abf::t_95fde88878aa0b 1-30
+README.md
+  s_e03e73c45d1abf::t_8780940a395b2c 1-75
+components/somfy/cover.cpp
+  s_e03e73c45d1abf::t_203b8a14849450 1-142
+components/somfy/nvs_rolling_code_storage.cpp
+  s_e03e73c45d1abf::t_4c230c3bff5aa4 1-87
+components/somfy/hub.cpp
+  s_e03e73c45d1abf::t_3aa71abbc7b7e9 1-246
+components/somfy/rx_sync_animator.h
+  s_e03e73c45d1abf::t_02d01ba70b43bb 1-103
+components/somfy/cover.h
+  s_e03e73c45d1abf::t_6844a8e2558809 1-97
+components/somfy/cover.py
+  s_e03e73c45d1abf::t_6b0251a86cddce 1-143
+components/somfy/__init__.py
+  s_e03e73c45d1abf::t_fcee5c3705be45 1-48
+components/somfy/hub.h
+  s_e03e73c45d1abf::t_6b7d3e290c3207 1-77
+components/somfy/time_based_cover.h
+  s_e03e73c45d1abf::t_018d721f146247 1-54
+components/somfy/time_based_cover.cpp
+  s_e03e73c45d1abf::t_9920dd611d992b 1-187
+.gitignore
+  s_e03e73c45d1abf::t_0ed4d35dd05a1d 1-5
+components/somfy/rolling_code_storage.h
+  s_e03e73c45d1abf::t_eef1ab3d76d49e 1-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "02284261f7798d3448eb50782f6fc05591015a00",
+  "prompts": {},
+  "sessions": {
+    "s_e03e73c45d1abf": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e8382fbb-ac7f-4aa1-b901-e1ef08cf86d3",
+        "model": "default"
+      },
+      "human_author": "Alex Leeds <alexleeds@hotmail.com>"
+    }
+  }
+}
