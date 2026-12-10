@@ -1,0 +1,19 @@
+.gitignore
+  s_032ec31d8a37a8::t_8bf78367ad1bc4 1-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ead3e10aea44350b3f37f1e5ff111588b231c60b",
+  "prompts": {},
+  "sessions": {
+    "s_032ec31d8a37a8": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6ca6bd41-c37d-4c0f-a603-80970fe1de45",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Alex Leeds <alexleeds@hotmail.com>"
+    }
+  }
+}
