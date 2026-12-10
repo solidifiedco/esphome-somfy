@@ -1,0 +1,21 @@
+components/somfy/nvs_rolling_code_storage.h
+  s_e03e73c45d1abf::t_fbcdaa8eee1f49 1-30
+components/somfy/rolling_code_storage.h
+  s_e03e73c45d1abf::t_51eff643c104be 1-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a92a655069b31822fe859ec2eb1de5cc1042dcfc",
+  "prompts": {},
+  "sessions": {
+    "s_e03e73c45d1abf": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e8382fbb-ac7f-4aa1-b901-e1ef08cf86d3",
+        "model": "default"
+      },
+      "human_author": "Alex Leeds <alexleeds@hotmail.com>"
+    }
+  }
+}
