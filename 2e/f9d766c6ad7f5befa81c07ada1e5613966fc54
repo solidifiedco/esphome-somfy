@@ -1,0 +1,14 @@
+LICENSE
+  h_2d0a122ef2e536 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2ef9d766c6ad7f5befa81c07ada1e5613966fc54",
+  "prompts": {},
+  "humans": {
+    "h_2d0a122ef2e536": {
+      "author": "Alex Leeds <alexleeds@hotmail.com>"
+    }
+  }
+}
