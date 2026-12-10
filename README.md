@@ -125,7 +125,7 @@ Somfy RTS requires every command to carry a rolling code that the motor remember
 | `close_duration` | Yes | — | Time to travel from open to closed. |
 | `somfy_id` | No | auto | ID of the `somfy` hub (only needed if multiple hubs are defined). |
 | `prog_button` | No | — | Template `button` ID that sends the Somfy `PROG` command when pressed. |
-| `initial_rolling_code` | No | `1` | Starting rolling code if none is stored in NVS (`1`–`0xFFFF`). |
+| `initial_rolling_code` | No | `1` | Starting rolling code if none is stored in NVS (`1`–`65535`). |
 | `storage_namespace` | No | `somfy` | NVS namespace for rolling code persistence (max 15 chars). |
 | `storage_key` | No | `rc_<remote_code>` | NVS key for rolling code persistence (max 15 chars). |
 | `repeat_command_count` | No | `4` | Number of frame repetitions per transmission (`1`–`100`). |

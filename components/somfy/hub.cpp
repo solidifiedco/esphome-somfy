@@ -63,12 +63,12 @@ bool SomfyHub::on_receive(remote_base::RemoteReceiveData data) {
   if (this->rx_is_duplicate_(decoded))
     return true;
 
-  ESP_LOGD(TAG, "RX remote=0x%06" PRIX32 " cmd=%s rolling=0x%04" PRIX16, decoded.remote_code,
+  ESP_LOGD(TAG, "RX remote=0x%06" PRIX32 " cmd=%s rolling=%" PRIu16, decoded.remote_code,
            rts_command_name(decoded.command), decoded.rolling_code);
 
   if (this->detected_remote_sensor_ != nullptr) {
     char buf[40];
-    snprintf(buf, sizeof(buf), "0x%06" PRIX32 " %s 0x%04" PRIX16, decoded.remote_code,
+    snprintf(buf, sizeof(buf), "0x%06" PRIX32 " %s %" PRIu16, decoded.remote_code,
              rts_command_name(decoded.command), decoded.rolling_code);
     this->detected_remote_sensor_->publish_state(buf);
   }
