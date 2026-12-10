@@ -1,0 +1,19 @@
+packages/solidified.yaml
+  s_e03e73c45d1abf::t_5b8d822ed4869f 1-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c9ecb99d9c716486a28bf5cbf269081ece32031a",
+  "prompts": {},
+  "sessions": {
+    "s_e03e73c45d1abf": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e8382fbb-ac7f-4aa1-b901-e1ef08cf86d3",
+        "model": "unknown"
+      },
+      "human_author": "Alex Leeds <alexleeds@hotmail.com>"
+    }
+  }
+}
