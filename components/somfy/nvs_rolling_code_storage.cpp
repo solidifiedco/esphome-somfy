@@ -72,6 +72,11 @@ bool NVSRollingCodeStorage::read_next_(uint16_t &code) {
   return true;
 }
 
+uint16_t NVSRollingCodeStorage::peek_next_code() {
+  uint16_t code;
+  return this->read_next_(code) ? code : 0;
+}
+
 uint16_t NVSRollingCodeStorage::next_code() {
   uint16_t code;
   if (!this->read_next_(code))

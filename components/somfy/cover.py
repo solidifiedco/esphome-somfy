@@ -1,7 +1,7 @@
 import esphome.codegen as cg
 import esphome.config_validation as cv
 import esphome.final_validate as fv
-from esphome.components import button, cover
+from esphome.components import button, cover, text_sensor
 from esphome.const import CONF_CLOSE_DURATION, CONF_ID, CONF_OPEN_DURATION
 
 from . import CONF_REMOTE_RECEIVER, DOMAIN, SomfyHub, somfy_ns
@@ -16,6 +16,7 @@ CONF_SOMFY_STORAGE_KEY = "storage_key"
 CONF_SOMFY_STORAGE_NAMESPACE = "storage_namespace"
 CONF_REPEAT_COMMAND_COUNT = "repeat_command_count"
 CONF_PROG_BUTTON = "prog_button"
+CONF_ROLLING_CODE_SENSOR = "rolling_code_sensor"
 CONF_INITIAL_ROLLING_CODE = "initial_rolling_code"
 CONF_ALLOWED_REMOTES = "allowed_remotes"
 CONF_ENCRYPTION_KEY = "encryption_key"
@@ -37,6 +38,7 @@ CONFIG_SCHEMA = (
         {
             cv.GenerateID(CONF_SOMFY_ID): cv.use_id(SomfyHub),
             cv.Optional(CONF_PROG_BUTTON): cv.use_id(button.Button),
+            cv.Optional(CONF_ROLLING_CODE_SENSOR): cv.use_id(text_sensor.TextSensor),
             cv.Required(CONF_OPEN_DURATION): cv.positive_time_period_milliseconds,
             cv.Required(CONF_CLOSE_DURATION): cv.positive_time_period_milliseconds,
             cv.Required(CONF_REMOTE_CODE): cv.hex_int_range(min=1, max=0xFFFFFF),
@@ -107,6 +109,10 @@ async def to_code(config):
     if CONF_PROG_BUTTON in config:
         btn = await cg.get_variable(config[CONF_PROG_BUTTON])
         cg.add(var.set_prog_button(btn))
+
+    if CONF_ROLLING_CODE_SENSOR in config:
+        sensor = await cg.get_variable(config[CONF_ROLLING_CODE_SENSOR])
+        cg.add(var.set_rolling_code_sensor(sensor))
 
     cg.add(var.set_open_duration(config[CONF_OPEN_DURATION]))
     cg.add(var.set_close_duration(config[CONF_CLOSE_DURATION]))

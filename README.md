@@ -32,14 +32,21 @@ button:
     id: shade_prog
     name: "Program Shade"
 
+text_sensor:
+  - platform: template
+    id: shade_rolling_code
+    name: "Shade Rolling Code"
+    entity_category: diagnostic
+
 cover:
   - platform: somfy
     name: "Shade"
     remote_code: 0x123456
     open_duration: 20s
     close_duration: 20s
-    prog_button: shade_prog          # optional
-    allowed_remotes: [0x654321]      # optional
+    prog_button: shade_prog              # optional
+    rolling_code_sensor: shade_rolling_code  # optional
+    allowed_remotes: [0x654321]          # optional
 ```
 
 Your device YAML only needs the covers and buttons. The board package ([`packages/solidified.yaml`](packages/solidified.yaml)) already sets up:
@@ -81,6 +88,10 @@ text_sensor:
   - platform: template
     id: last_remote
     name: "Last Detected Remote"
+  - platform: template
+    id: shade_rolling_code
+    name: "Shade Rolling Code"
+    entity_category: diagnostic
 
 cover:
   - platform: somfy
@@ -88,8 +99,9 @@ cover:
     remote_code: 0x123456
     open_duration: 20s
     close_duration: 20s
-    prog_button: shade_prog          # optional
-    allowed_remotes: [0x654321]      # optional, requires remote_receiver
+    prog_button: shade_prog              # optional
+    rolling_code_sensor: shade_rolling_code  # optional
+    allowed_remotes: [0x654321]          # optional, requires remote_receiver
 ```
 
 ### Hub Options
@@ -114,6 +126,7 @@ Somfy RTS requires every command to carry a rolling code that the motor remember
 - The counter is saved **before** each transmission, so a code is never sent twice, even after a power loss.
 - The first code sent is `initial_rolling_code` (default `1`). After that the stored counter is used.
 - Normal reflashing and OTA updates keep the counter. Erasing the device's flash resets it to `initial_rolling_code`, and the motor will then ignore commands until the cover is paired again.
+- To back up a cover, add a `rolling_code_sensor`. If you replace the device, keep the same `remote_code` and set `initial_rolling_code` to the last value the sensor showed; the motor then accepts it without re-pairing.
 - Changing `remote_code`, `storage_namespace` or `storage_key` starts a new counter, so re-pair the cover afterward. Covers must not share a `storage_namespace` / `storage_key` pair, and two covers on the same hub must not share a `remote_code`; both are rejected at config time.
 
 ### Cover Options
@@ -125,6 +138,7 @@ Somfy RTS requires every command to carry a rolling code that the motor remember
 | `close_duration` | Yes | — | Time to travel from open to closed. |
 | `somfy_id` | No | auto | ID of the `somfy` hub (only needed if multiple hubs are defined). |
 | `prog_button` | No | — | Template `button` ID that sends the Somfy `PROG` command when pressed. |
+| `rolling_code_sensor` | No | — | Template `text_sensor` ID that publishes the next rolling code stored in NVS (updated on boot and after each command). |
 | `initial_rolling_code` | No | `1` | Starting rolling code if none is stored in NVS (`1`–`65535`). |
 | `storage_namespace` | No | `somfy` | NVS namespace for rolling code persistence (max 15 chars). |
 | `storage_key` | No | `rc_<remote_code>` | NVS key for rolling code persistence (max 15 chars). |

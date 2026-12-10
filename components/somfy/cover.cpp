@@ -1,7 +1,9 @@
 #include "cover.h"
 
 #include <cinttypes>
+#include <cstdio>
 
+#include "esphome/components/text_sensor/text_sensor.h"
 #include "esphome/core/hal.h"
 #include "esphome/core/helpers.h"
 #include "esphome/core/log.h"
@@ -18,6 +20,8 @@ static constexpr uint32_t PUBLISH_INTERVAL_MS = 500;
 void SomfyCover::setup() {
   this->storage_ =
       std::make_unique<NVSRollingCodeStorage>(this->storage_namespace_, this->storage_key_, this->initial_rolling_code_);
+
+  this->publish_rolling_code_();
 
   if (!this->receive_remote_codes_.empty())
     this->hub_->register_rx_callback([this](const RtsDecodedFrame &frame) { this->on_rts_frame_(frame); });
@@ -173,6 +177,17 @@ bool SomfyCover::is_at_target_() const {
   }
 }
 
+void SomfyCover::publish_rolling_code_() {
+  if (this->rolling_code_sensor_ == nullptr)
+    return;
+  const uint16_t code = this->storage_->peek_next_code();
+  if (code == 0)
+    return;
+  char buf[8];
+  snprintf(buf, sizeof(buf), "%" PRIu16, code);
+  this->rolling_code_sensor_->publish_state(buf);
+}
+
 void SomfyCover::send_command_(RtsCommand command) {
   ESP_LOGD(TAG, "TX %s remote=0x%06" PRIX32, rts_command_name(command), this->remote_code_);
   const uint16_t rolling_code = this->storage_->next_code();
@@ -181,6 +196,7 @@ void SomfyCover::send_command_(RtsCommand command) {
     return;
   }
   this->hub_->send_command(this->remote_code_, command, rolling_code, this->encryption_key_, this->repeat_count_);
+  this->publish_rolling_code_();
 }
 
 void SomfyCover::on_rts_frame_(const RtsDecodedFrame &frame) {

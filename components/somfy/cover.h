@@ -33,6 +33,7 @@ class SomfyCover : public cover::Cover, public Component {
   void set_repeat_count(uint8_t count) { this->repeat_count_ = count; }
   void set_encryption_key(uint8_t key) { this->encryption_key_ = key; }
   void set_prog_button(button::Button *btn) { this->prog_button_ = btn; }
+  void set_rolling_code_sensor(text_sensor::TextSensor *ts) { this->rolling_code_sensor_ = ts; }
   void add_receive_remote_code(uint32_t code) {
     auto it = std::lower_bound(this->receive_remote_codes_.begin(), this->receive_remote_codes_.end(), code);
     if (it == this->receive_remote_codes_.end() || *it != code)
@@ -55,8 +56,12 @@ class SomfyCover : public cover::Cover, public Component {
     return std::binary_search(this->receive_remote_codes_.begin(), this->receive_remote_codes_.end(), code);
   }
 
+  /// Publish the stored next rolling code to the optional text sensor.
+  void publish_rolling_code_();
+
   SomfyHub *hub_{nullptr};
   button::Button *prog_button_{nullptr};
+  text_sensor::TextSensor *rolling_code_sensor_{nullptr};
   std::unique_ptr<NVSRollingCodeStorage> storage_;
   std::vector<uint32_t> receive_remote_codes_;
 

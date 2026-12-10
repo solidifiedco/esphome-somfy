@@ -19,6 +19,9 @@ class NVSRollingCodeStorage {
   /// Next rolling code, persisted before it is returned. Returns 0 on error or exhaustion.
   uint16_t next_code();
 
+  /// The code next_code() would return, without consuming it. Returns 0 on error or exhaustion.
+  uint16_t peek_next_code();
+
  private:
   static bool ensure_nvs_initialized_();
   bool open_();
