@@ -1,0 +1,52 @@
+# Solidified Somfy RTS Board (ESP32-C3 + CC1101)
+#
+# Configures the ESP32-C3 target, SPI bus, CC1101 433.42 MHz transceiver,
+# RMT TX/RX pins, and `somfy` hub for Solidified hardware. Include via
+# `packages:` in your device YAML, then define covers with `platform: somfy`.
+
+esp32:
+  variant: esp32c3
+  framework:
+    type: esp-idf
+
+spi:
+  clk_pin: GPIO5
+  mosi_pin: GPIO6
+  miso_pin: GPIO7
+
+cc1101:
+  frequency: 433.42MHz
+  cs_pin: GPIO4
+
+remote_transmitter:
+  id: rts_tx
+  pin: GPIO10
+  carrier_duty_percent: 100%
+  non_blocking: true
+  on_transmit:
+    then:
+      - cc1101.begin_tx
+  on_complete:
+    then:
+      - cc1101.begin_rx
+
+remote_receiver:
+  id: rts_rx
+  pin: GPIO20  # CC1101 GDO2
+  tolerance: 50%
+  filter: 250us
+  idle: 10ms
+  buffer_size: 2kb
+
+text_sensor:
+  - platform: template
+    id: last_remote
+    name: "Last Detected Remote"
+    entity_category: diagnostic
+    disabled_by_default: true
+
+somfy:
+  id: somfy_hub
+  remote_transmitter: rts_tx
+  remote_receiver: rts_rx
+  detected_remote: last_remote
