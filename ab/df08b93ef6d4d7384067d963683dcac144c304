@@ -1,0 +1,21 @@
+components/somfy/hub.cpp
+  s_82c8bb6a11d181::t_cbc3ef3311d481 66,71
+README.md
+  s_82c8bb6a11d181::t_35860db0a6ae48 128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "abdf08b93ef6d4d7384067d963683dcac144c304",
+  "prompts": {},
+  "sessions": {
+    "s_82c8bb6a11d181": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b7962728-f4b6-4fdc-80a8-7693452810bb",
+        "model": "unknown"
+      },
+      "human_author": "Alex Leeds <alexleeds@hotmail.com>"
+    }
+  }
+}
