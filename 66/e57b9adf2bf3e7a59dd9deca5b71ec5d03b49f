@@ -1,0 +1,29 @@
+components/somfy/nvs_rolling_code_storage.cpp
+  s_82c8bb6a11d181::t_2c89531ed2d2d4 75-79
+components/somfy/cover.py
+  s_82c8bb6a11d181::t_2d9cc35e1ba525 4,19,41,113-116
+components/somfy/cover.h
+  s_82c8bb6a11d181::t_5f9954ee503f7c 36,59-61,64
+README.md
+  s_82c8bb6a11d181::t_16809ac0d1e784 35-40,47-49,91-94,102-104,129,141
+components/somfy/cover.cpp
+  s_82c8bb6a11d181::t_e67cc7fcc93644 4,6,24-25,180-190,199
+components/somfy/nvs_rolling_code_storage.h
+  s_82c8bb6a11d181::t_5ef671530e6718 22-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "66e57b9adf2bf3e7a59dd9deca5b71ec5d03b49f",
+  "prompts": {},
+  "sessions": {
+    "s_82c8bb6a11d181": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b7962728-f4b6-4fdc-80a8-7693452810bb",
+        "model": "unknown"
+      },
+      "human_author": "Alex Leeds <alexleeds@hotmail.com>"
+    }
+  }
+}
