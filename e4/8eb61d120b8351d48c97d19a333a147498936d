@@ -1,0 +1,19 @@
+README.md
+  s_82c8bb6a11d181::t_5e9d5300a36693 19,21,27-43,50-52,66,69,71,74-76,99,102-108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e48eb61d120b8351d48c97d19a333a147498936d",
+  "prompts": {},
+  "sessions": {
+    "s_82c8bb6a11d181": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b7962728-f4b6-4fdc-80a8-7693452810bb",
+        "model": "unknown"
+      },
+      "human_author": "Alex Leeds <alexleeds@hotmail.com>"
+    }
+  }
+}
