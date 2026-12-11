@@ -16,47 +16,9 @@ An ESPHome external component for controlling Somfy RTS blinds and shades on ESP
 
 ## Configuration
 
-### Solidified board
+### Basic hardware configuration
 
-For Solidified hardware (ESP32-C3 + CC1101), include the board package instead of configuring the radio yourself:
-
-```yaml
-packages:
-  board: github://solidifiedco/esphome-somfy/packages/solidified.yaml@main
-
-external_components:
-  - source: github://solidifiedco/esphome-somfy
-
-button:
-  - platform: template
-    id: shade_prog
-    name: "Program Shade"
-
-text_sensor:
-  - platform: template
-    id: shade_rolling_code
-    name: "Shade Rolling Code"
-    entity_category: diagnostic
-
-cover:
-  - platform: somfy
-    name: "Shade"
-    remote_code: 0x123456
-    open_duration: 20s
-    close_duration: 20s
-    prog_button: shade_prog              # optional
-    rolling_code_sensor: shade_rolling_code  # optional
-    allowed_remotes: [0x654321]          # optional
-```
-
-Your device YAML only needs the covers and buttons. The board package ([`packages/solidified.yaml`](packages/solidified.yaml)) already sets up:
-
-- ESP32-C3 target, SPI bus, and CC1101 at 433.42 MHz
-- Transmitter and receiver pins with automatic TX/RX switching
-- `somfy` hub (`somfy_hub`)
-- `last_remote` diagnostic text sensor (disabled by default in Home Assistant)
-
-### Other hardware
+Set up any ESP32 with a 433.42 MHz radio by defining the transmitter, optional receiver, hub, and covers yourself:
 
 ```yaml
 external_components:
@@ -103,6 +65,46 @@ cover:
     rolling_code_sensor: shade_rolling_code  # optional
     allowed_remotes: [0x654321]          # optional, requires remote_receiver
 ```
+
+#### Solidified board (not yet available)
+
+Solidified hardware is **not yet available**. Once it ships, include the board package instead of configuring the radio yourself:
+
+```yaml
+packages:
+  board: github://solidifiedco/esphome-somfy/packages/solidified.yaml@main
+
+external_components:
+  - source: github://solidifiedco/esphome-somfy
+
+button:
+  - platform: template
+    id: shade_prog
+    name: "Program Shade"
+
+text_sensor:
+  - platform: template
+    id: shade_rolling_code
+    name: "Shade Rolling Code"
+    entity_category: diagnostic
+
+cover:
+  - platform: somfy
+    name: "Shade"
+    remote_code: 0x123456
+    open_duration: 20s
+    close_duration: 20s
+    prog_button: shade_prog              # optional
+    rolling_code_sensor: shade_rolling_code  # optional
+    allowed_remotes: [0x654321]          # optional
+```
+
+Your device YAML only needs the covers and buttons. The board package ([`packages/solidified.yaml`](packages/solidified.yaml)) already sets up:
+
+- ESP32-C3 target, SPI bus, and CC1101 at 433.42 MHz
+- Transmitter and receiver pins with automatic TX/RX switching
+- `somfy` hub (`somfy_hub`)
+- `last_remote` diagnostic text sensor (disabled by default in Home Assistant)
 
 ### Hub Options
 
